@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Any Serum - Your serum besties🎀</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function() {
+      // Replace with your actual Public Key from EmailJS Account settings
+      emailjs.init("E6LnWYIBMapPm5CYm"); 
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    
+    /* Mobile app optimizations */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #E5E7EB; 
+      overscroll-behavior-y: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* NEW COLOR PALETTE INTEGRATION */
+    .app-container {
+      background-color: #FFF6F4; /* Lightest pink background from palette */
+    }
+    .brand-primary { background-color: #FF8FB2; } /* Main Pink */
+    .text-brand-primary { color: #FF8FB2; }
+    .bg-brand-light { background-color: #FDD3E4; } /* Soft pink for backgrounds/tags */
+    
+    .perspective-1000 { perspective: 1000px; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    /* Smooth fade animations */
+    .fade-in { animation: fadeIn 0.3s ease-in-out forwards; }
+    @keyframes fadeIn { 
+      from { opacity: 0; transform: translateY(10px); } 
+      to { opacity: 1; transform: translateY(0); } 
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+  <div class="app-container w-full max-w-[400px] h-[850px] max-h-screen relative overflow-hidden shadow-2xl sm:rounded-[3rem] sm:border-[8px] border-gray-900 ring-1 ring-gray-200">
+    
+    <div id="screen-home" class="block h-full overflow-y-auto scrollbar-hide pb-10 fade-in relative z-10">
+      
+      <header class="p-6 pt-12 flex justify-between items-center">
+        <button class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-800 border border-gray-50">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="flex items-center gap-2 bg-white pr-2 pl-4 py-1.5 rounded-full shadow-sm border border-gray-50">
+          <span class="text-sm font-bold text-[#FF8FB2]">Hi new friend</span>
+          <img src="https://i.pravatar.cc/100?img=5" alt="Profile" class="w-8 h-8 rounded-full border-2 border-white shadow-sm">
+        </div>
+      </header>
+
+      <div class="px-6">
+        <p class="text-gray-500 text-sm mb-1">SerumScan AI</p>
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 tracking-tight">Who will being<br>✨ shine today?</h1>
+        
+        <div class="flex bg-white p-1.5 rounded-full mb-6 shadow-sm border border-gray-100">
+          <button id="btn-single" onclick="setMode('single')" class="flex-1 py-2.5 text-sm font-bold rounded-full transition-all brand-primary text-white shadow-md">
+            1 Product
+          </button>
+          <button id="btn-layering" onclick="setMode('layering')" class="flex-1 py-2.5 text-sm font-bold rounded-full transition-all text-gray-500 flex items-center justify-center gap-2">
+            Layering <i class="fa-solid fa-layer-group text-[12px]"></i>
+          </button>
+        </div>
+
+        <div class="flex gap-4 mb-6">
+          <button onclick="simulateScan()" class="flex-1 brand-primary text-white py-6 rounded-3xl font-bold shadow-[0_8px_20px_-6px_rgba(255,143,178,0.6)] flex flex-col items-center justify-center gap-3 active:scale-95 transition-transform">
+            <i class="fa-solid fa-camera text-3xl"></i>
+            <span class="text-sm">Scan Label</span>
+          </button>
+          <label class="flex-1 bg-white text-gray-800 py-6 rounded-3xl font-bold shadow-sm border border-gray-100 flex flex-col items-center justify-center gap-3 active:scale-95 transition-transform cursor-pointer">
+            <i class="fa-regular fa-image text-3xl text-[#FF8FB2]"></i>
+            <span class="text-sm">Upload</span>
+            <input type="file" accept="image/*" class="hidden" onchange="simulateScan()" />
+          </label>
+        </div>
+
+        <div class="relative mb-8">
+          <div class="flex items-center gap-3 mb-4 opacity-50">
+            <div class="flex-1 h-px bg-gray-300"></div>
+            <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Or Search Manually</p>
+            <div class="flex-1 h-px bg-gray-300"></div>
+          </div>
+          <form onsubmit="handleSearch(event)" class="flex gap-2">
+            <input 
+              type="text" id="search-input" placeholder="e.g., Retinol, AHA..." 
+              class="flex-1 px-5 py-3.5 rounded-2xl bg-white border border-gray-100 shadow-sm focus:outline-none focus:border-[#FF8FB2] text-sm text-gray-800 placeholder-gray-400"
+            />
+            <button type="submit" class="bg-gray-800 text-white w-12 rounded-2xl font-bold shadow-md active:scale-95 transition-transform flex items-center justify-center">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </form>
+          <p id="search-error" class="text-[#FF8FB2] text-xs mt-2 font-semibold hidden ml-2"></p>
+        </div>
+
+      </div>
+
+      <div class="mt-8">
+        <div class="px-6 flex justify-between items-end mb-4">
+          <h2 class="text-lg font-bold text-gray-800">Most lookup products 🕵 </h2>
+          <button class="text-sm text-[#FF8FB2] font-semibold">See all</button>
+        </div>
+        
+        <div class="px-6 grid grid-cols-2 gap-4">
+          <div class="bg-white rounded-3xl p-4 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] border border-gray-50">
+            <div class="h-28 bg-brand-light/40 rounded-2xl flex items-center justify-center mb-3 p-2 relative overflow-hidden">
+               <img src="https://uploads.onecompiler.io/449v8zcz5/44f7t5ucp/image_a97fe1.png.png" alt="Pink Cream" class="object-contain w-full h-full mix-blend-multiply z-10">
+               <div class="absolute inset-0 bg-white/20 z-0"></div>
+            </div>
+            <h3 class="text-xs font-bold text-gray-800 leading-snug">Skinship Facewash Normal - Sensitive</h3>
+            <p class="text-sm text-[#FF8FB2] font-black mt-1">$24.00</p>
+          </div>
+          
+          <div class="bg-white rounded-3xl p-4 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] border border-gray-50">
+            <div class="h-28 bg-purple-50 rounded-2xl flex items-center justify-center mb-3 p-2 relative overflow-hidden">
+              <img src="https://uploads.onecompiler.io/449v8zcz5/44f7t5ucp/image_a983de.png%20.png" alt="Laneige Cream" class="object-contain w-full h-full mix-blend-multiply z-10">
+            </div>
+            <h3 class="text-xs font-bold text-gray-800 leading-snug">Laneige Perfect Renew Youth Retinol</h3>
+            <p class="text-sm text-[#FF8FB2] font-black mt-1">$62.00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-camera" class="hidden h-full relative fade-in bg-gray-900 z-20">
+      <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800')] bg-cover bg-center opacity-40"></div>
+      
+      <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+         <div class="w-[70%] h-[40%] border-2 border-[#FF8FB2] rounded-xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-[#FF8FB2] shadow-[0_0_20px_rgba(255,143,178,1)] animate-[scan_1.5s_ease-in-out_infinite]"></div>
+         </div>
+         <p class="text-white mt-6 font-bold tracking-wide animate-pulse">Analyzing ingredients...</p>
+      </div>
+      <style> @keyframes scan { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } } </style>
+    </div>
+
+    <div id="screen-results" class="hidden h-full overflow-y-auto scrollbar-hide pb-10 fade-in bg-[#FFF6F4] z-30">
+      
+      <header class="p-6 pt-12 flex items-center justify-between sticky top-0 bg-[#FFF6F4]/95 backdrop-blur-md z-40">
+        <button onclick="navTo('screen-home')" class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-800 shrink-0 border border-gray-100 active:scale-90 transition-transform">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1 class="text-lg font-bold text-gray-800 w-full text-center pr-12">Analysis Results</h1>
+      </header>
+
+      <div class="px-6 flex flex-col gap-6">
+        
+        <div id="alert-container"></div>
+
+        <div>
+          <h3 class="font-bold text-gray-800 mb-4 text-lg flex justify-between items-center">
+            Ingredient Details
+            <span id="card-counter" class="text-xs font-bold text-[#FF8FB2] bg-brand-light px-3 py-1 rounded-full shadow-inner">1 / 3</span>
+          </h3>
+          <div id="flashcard-container" class="relative h-[24rem] w-full perspective-1000">
+            </div>
+        </div>
+        
+        <div id="promo-section" class="bg-white border-2 border-brand-light rounded-3xl p-5 flex flex-col gap-4 shadow-[0_4px_20px_-5px_rgba(255,143,178,0.15)] transition-all mt-2">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand-primary flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-gift text-xl"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-0.5">New Member Exclusive</p>
+              <p class="text-sm font-bold text-gray-800 leading-tight">Unlock 10% OFF for your first order</p>
+            </div>
+          </div>
+          
+          <form onsubmit="claimDiscount(event)" class="flex gap-2 mt-1">
+            <input 
+              type="email" id="user-email" placeholder="Enter your email" required 
+              class="flex-1 px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 focus:outline-none focus:border-[#FF8FB2] text-sm text-gray-800 placeholder-gray-400"
+            />
+            <button type="submit" class="brand-primary text-white px-5 rounded-2xl font-bold shadow-md active:scale-95 transition-transform flex items-center justify-center">
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+
+        <div class="mt-4 pb-4">
+          <div class="flex justify-between items-end mb-4">
+            <h2 class="text-lg font-bold text-gray-800">Your Perfect Matches</h2>
+          </div>
+          <div id="dynamic-marketplace" class="grid grid-cols-2 gap-4">
+            </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- 1. THE EXPANDED DATABASE (Trusted Resource) ---
+    const DB = {
+      ha: { id: 'ha', name: 'Hyaluronic Acid', type: 'Hydrating', desc: 'Attracts 1000x its weight in water to plump and moisturize dehydrated skin.', routine: 'all-day' },
+      ret: { id: 'ret', name: 'Retinol', type: 'Anti-Aging', desc: 'Speeds up cell turnover to reduce wrinkles and fine lines.', routine: 'night' },
+      vitc: { id: 'vitc', name: 'Vitamin C', type: 'Brightening', desc: 'Potent antioxidant that neutralizes free radicals and fades dark spots.', routine: 'day' },
+      aha: { id: 'aha', name: 'Glycolic Acid (AHA)', type: 'Exfoliating', desc: 'Small-molecule acid that penetrates deeply to dissolve dead skin cells.', routine: 'night' },
+      nia: { id: 'nia', name: 'Niacinamide (B3)', type: 'Oil-Control', desc: 'Regulates sebum, minimizes pore appearance, and strengthens skin barrier.', routine: 'all-day' },
+      copper: { id: 'copper', name: 'Copper Peptides', type: 'Anti-Aging', desc: 'Promotes deep tissue repair, boosts collagen, and is anti-inflammatory.', routine: 'night' }
+    };
+
+    const CONFLICTS = [
+      { ing1: 'ret', ing2: 'vitc', warning: 'Using Retinol & Vitamin C together causes severe irritation. Use Vit C in AM, Retinol in PM.' },
+      { ing1: 'ret', ing2: 'aha', warning: 'Mixing Retinol with AHAs severely damages your skin barrier. Alternate nights.' },
+      { ing1: 'copper', ing2: 'vitc', warning: 'Copper oxidizes L-Ascorbic Acid (Vitamin C), making both ingredients useless.' },
+      { ing1: 'copper', ing2: 'aha', warning: 'Acids destroy the bonds in Copper Peptides, rendering them completely ineffective.' }
+    ];
+
+    // --- 2. THE DYNAMIC MARKETPLACE DATABASE (Using your uploaded images) ---
+    const PRODUCTS_DB = [
+      { target: 'ha', brand: 'Skinship', name: 'Facewash Normal - Sensitive', price: '$24.00', img: 'https://uploads.onecompiler.io/449v8zcz5/44f7t5ucp/image_a97fe1.png.png', bg: 'bg-pink-50' },
+      { target: 'vitc', brand: 'iGel Beauty', name: 'Dip & Dap Powder', price: '$15.00', img: 'https://uploads.onecompiler.io/449v8zcz5/44f7t5ucp/image_a983de.png%20.png', bg: 'bg-green-50' },
+      { target: 'ret', brand: 'Laneige', name: 'Perfect Renew Youth Retinol', price: '$62.00', img: 'https://uploads.onecompiler.io/449v8zcz5/44f7t5ucp/image_a983de.png%20.png', bg: 'bg-purple-50' },
+      // Fallbacks in case other ingredients are searched
+      { target: 'nia', brand: 'Skinship', name: 'Niacinamide Boost', price: '$28.00', img: 'https://uploads.onecompiler.io/449v8zcz5/44f7t5ucp/image_a97fe1.png.png', bg: 'bg-pink-50' },
+      { target: 'copper', brand: 'iGel Beauty', name: 'Repair Mask', price: '$18.00', img: 'https://uploads.onecompiler.io/449v8zcz5/44f7t5ucp/image_a983de.png%20.png', bg: 'bg-green-50' },
+      { target: 'aha', brand: 'Laneige', name: 'AHA Resurfacing Tube', price: '$35.00', img: 'https://uploads.onecompiler.io/449v8zcz5/44f7t5ucp/image_a983de.png%20.png', bg: 'bg-purple-50' }
+    ];
+
+    // --- 3. APP STATE & CONFIGURATION ---
+    let scanMode = 'single';
+    let currentCard = 0;
+    let activeScan = [];
+
+    // --- 4. NAVIGATION & CORE FUNCTIONS ---
+    function navTo(screenId) {
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-camera').classList.add('hidden');
+      document.getElementById('screen-results').classList.add('hidden');
+      
+      document.getElementById('screen-home').classList.remove('block');
+      document.getElementById('screen-camera').classList.remove('block');
+      document.getElementById('screen-results').classList.remove('block');
+
+      document.getElementById(screenId).classList.remove('hidden');
+      document.getElementById(screenId).classList.add('block');
+    }
+
+    function simulateScan() {
+      // Mock result simulating what the OCR found
+      activeScan = scanMode === 'single' ? [DB.ret] : [DB.copper, DB.vitc, DB.ha]; 
+      
+      navTo('screen-camera');
+      setTimeout(() => {
+        processResultsAndTransition();
+      }, 1500); 
+    }
+
+    function handleSearch(event) {
+      event.preventDefault();
+      const input = document.getElementById('search-input');
+      const errorMsg = document.getElementById('search-error');
+      const query = input.value.toLowerCase().trim();
+      if (!query) return;
+
+      const foundIngredient = Object.values(DB).find(ing => ing.name.toLowerCase().includes(query) || ing.type.toLowerCase().includes(query));
+      
+      if (foundIngredient) {
+        errorMsg.classList.add('hidden');
+        input.value = '';
+        setMode('single'); 
+        activeScan = [foundIngredient];
+        processResultsAndTransition();
+      } else {
+        errorMsg.innerText = `Could not find "${query}". Try "Retinol" or "Acid".`;
+        errorMsg.classList.remove('hidden');
+      }
+    }
+
+    function processResultsAndTransition() {
+      currentCard = 0;
+      renderAlerts();
+      renderCards();
+      loadMarketplaceProducts(activeScan[0].id);
+      navTo('screen-results');
+    }
+
+    // --- 5. UI RENDERING & LOGIC ---
+    function setMode(mode) {
+      scanMode = mode;
+      document.getElementById('btn-single').className = mode === 'single' 
+        ? "flex-1 py-2.5 text-sm font-bold rounded-full transition-all brand-primary text-white shadow-md" 
+        : "flex-1 py-2.5 text-sm font-bold rounded-full transition-all text-gray-500";
+        
+      document.getElementById('btn-layering').className = mode === 'layering' 
+        ? "flex-1 py-2.5 text-sm font-bold rounded-full transition-all brand-primary text-white shadow-md flex items-center justify-center gap-2" 
+        : "flex-1 py-2.5 text-sm font-bold rounded-full transition-all text-gray-500 flex items-center justify-center gap-2";
+    }
+
+    function nextCard() {
+      currentCard = (currentCard + 1) % activeScan.length;
+      renderCards();
+    }
+
+    function renderCards() {
+      const container = document.getElementById('flashcard-container');
+      document.getElementById('card-counter').innerText = `${currentCard + 1} / ${activeScan.length}`;
+
+      let cardsHTML = '';
+      activeScan.forEach((ing, index) => {
+        const isCurrent = currentCard === index;
+        const isNext = currentCard === (index - 1 + activeScan.length) % activeScan.length;
+        
+        // Shadow updated to match the new #FF8FB2 pink color
+        let transformClass = isCurrent ? 'translate-y-0 opacity-100 scale-100 z-20 shadow-[0_15px_30px_-10px_rgba(255,143,178,0.5)]' : 
+                             isNext ? 'translate-y-6 opacity-60 scale-95 z-10' : 
+                             'translate-y-12 opacity-0 scale-90 z-0 pointer-events-none';
+
+        cardsHTML += `
+          <div onclick="nextCard()" class="absolute inset-0 bg-gradient-to-br from-[#FF8FB2] to-[#FBB2B4] rounded-[2rem] p-6 text-white transition-all duration-400 ease-out transform cursor-pointer border border-white/20 ${transformClass}">
+            <div class="flex justify-between items-start">
+              <span class="bg-white/30 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide shadow-sm uppercase backdrop-blur-sm text-pink-900">
+                ${ing.type}
+              </span>
+              <div class="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center backdrop-blur-sm">
+                 <i class="fa-solid fa-droplet text-pink-900"></i>
+              </div>
+            </div>
+            
+            <div class="mt-8">
+              <h2 class="text-3xl font-extrabold tracking-tight leading-none mb-4 text-white">${ing.name}</h2>
+              <div class="mt-5 bg-white/20 rounded-xl p-4 border border-white/20 backdrop-blur-sm">
+                 <p class="text-pink-900 text-sm leading-relaxed font-medium"><strong class="font-bold">Function:</strong> ${ing.desc}</p>
+              </div>
+            </div>
+            
+            <div class="absolute bottom-6 left-6 right-6 flex justify-between items-center border-t border-white/30 pt-5 mt-6">
+              <span class="text-xs font-bold bg-white text-[#FF8FB2] px-3 py-1.5 rounded-lg flex items-center gap-2 shadow-sm uppercase">
+                <i class="${ing.routine === 'night' ? 'fa-solid fa-moon' : ing.routine === 'day' ? 'fa-solid fa-sun' : 'fa-solid fa-clock'}"></i>
+                ${ing.routine} Use
+              </span>
+              <span class="text-xs font-bold text-pink-900 bg-white/30 px-3 py-1.5 rounded-lg backdrop-blur-sm animate-pulse">Tap Next &rarr;</span>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = cardsHTML;
+    }
+
+    function renderAlerts() {
+      const container = document.getElementById('alert-container');
+      
+      if (scanMode === 'single') return container.innerHTML = '';
+
+      const ids = activeScan.map(i => i.id);
+      const activeConflicts = CONFLICTS.filter(c => ids.includes(c.ing1) && ids.includes(c.ing2));
+
+      if (activeConflicts.length > 0) {
+        let warnings = activeConflicts.map(c => `<p class="text-red-600 text-[13px] mt-1.5 leading-relaxed font-medium">${c.warning}</p>`).join('');
+        container.innerHTML = `
+          <div class="bg-red-50 border border-red-100 rounded-3xl p-4 shadow-sm mb-2">
+            <div class="flex gap-3">
+              <div class="w-8 h-8 rounded-full bg-red-100 text-red-500 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div><h3 class="text-red-800 font-bold text-sm">Layering Warning</h3>${warnings}</div>
+            </div>
+          </div>`;
+      } else {
+        container.innerHTML = `
+          <div class="bg-green-50 border border-green-100 rounded-3xl p-4 shadow-sm mb-2 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <p class="text-green-800 font-bold text-sm">Safe to layer these products together!</p>
+          </div>`;
+      }
+    }
+
+    // --- 6. DYNAMIC MARKETPLACE LOGIC ---
+    function loadMarketplaceProducts(scannedIngredientId) {
+      const container = document.getElementById('dynamic-marketplace');
+      container.innerHTML = `<p class="text-xs text-gray-400 animate-pulse col-span-2 text-center py-4">Finding perfect matches...</p>`;
+
+      const matches = PRODUCTS_DB.filter(product => product.target === scannedIngredientId);
+      
+      setTimeout(() => {
+        if (matches.length === 0) {
+          container.innerHTML = `<p class="text-xs text-gray-400 col-span-2 text-center py-4">No specific matches right now. Check back later!</p>`;
+          return;
+        }
+
+        let productsHTML = '';
+        matches.forEach(product => {
+          productsHTML += `
+            <a href="#" class="bg-white rounded-3xl p-4 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] border border-gray-50 block active:scale-95 transition-transform">
+              <div class="h-28 ${product.bg} rounded-2xl flex items-center justify-center mb-3 p-2 overflow-hidden relative">
+                 <img src="${product.img}" alt="${product.name}" class="object-contain w-full h-full mix-blend-multiply z-10">
+              </div>
+              <p class="text-[9px] font-bold text-gray-400 uppercase tracking-wider">${product.brand}</p>
+              <h3 class="text-xs font-bold text-gray-800 leading-snug mt-0.5">${product.name}</h3>
+              <p class="text-sm text-[#FF8FB2] font-black mt-1">${product.price}</p>
+            </a>
+          `;
+        });
+        container.innerHTML = productsHTML;
+      }, 800);
+    }
+
+    // --- 7. REAL EMAIL DISCOUNT LOGIC (Using EmailJS) ---
+    function claimDiscount(event) {
+      event.preventDefault(); 
+      
+      const emailInput = document.getElementById('user-email').value;
+      const promoSection = document.getElementById('promo-section');
+      const submitBtn = event.target.querySelector('button');
+
+      if (!emailInput) return;
+
+      // 1. Show Loading State
+      const originalBtnHTML = submitBtn.innerHTML;
+      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+      submitBtn.classList.add('opacity-75', 'pointer-events-none');
+
+      // 2. Prepare the data to send to your EmailJS Template
+      const templateParams = {
+        user_email: emailInput, // This matches the {{user_email}} variable in your template
+        reply_to: "hello@anyserum.com" 
+      };
+
+      // 3. Send the Email!
+      // Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' with your actual IDs
+      emailjs.send('service_zzw8ksq','template_glow10anyserum', templateParams)
+        .then(function(response) {
+           console.log('SUCCESS!', response.status, response.text);
+           
+           // 4. Transform UI to Success State
+           promoSection.innerHTML = `
+             <div class="flex items-center gap-3 fade-in">
+               <div class="w-12 h-12 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center shrink-0">
+                 <i class="fa-solid fa-check text-xl"></i>
+               </div>
+               <div>
+                 <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-0.5">Success!</p>
+                 <p class="text-sm font-bold text-gray-800 leading-tight">Your code is ready for checkout.</p>
+               </div>
+             </div>
+             <div class="mt-3 bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl p-4 text-center fade-in">
+               <span class="text-2xl font-black text-[#FF8FB2] tracking-widest">GLOW10</span>
+             </div>
+             <p class="text-[11px] text-center text-gray-400 mt-1 font-medium">We've securely emailed a copy to ${emailInput}</p>
+           `;
+        }, function(error) {
+           console.log('FAILED...', error);
+           
+           // If it fails, restore the button and show an error
+           submitBtn.innerHTML = originalBtnHTML;
+           submitBtn.classList.remove('opacity-75', 'pointer-events-none');
+           alert("Oops! We couldn't send the email right now. Please try again.");
+        });
+    }
+  </script>
+</body>
+</html>
